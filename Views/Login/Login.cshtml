@@ -1,0 +1,31 @@
+﻿@model Expensesproject.Models.LoginModel
+
+<h2>LoginCheck</h2>
+
+@using (Html.BeginForm())
+            {
+                <table>
+                    <tr>
+                        <td>@Html.LabelFor(l => l.Username)</td>
+                        <td>@Html.TextBoxFor(l => l.Username)</td>
+
+                        <td>@Html.ValidationMessageFor(l => l.Username)</td>
+
+                    </tr>
+                    <tr>
+                        <td>@Html.LabelFor(l => l.Password)</td>
+                        <td>@Html.PasswordFor(l => l.Password)</td>
+
+                        <td>@Html.ValidationMessageFor(l => l.Password)</td>
+
+                    </tr>
+                    <tr>
+                        <td>
+                            <input type="submit" value="save" />
+                        </td>
+                    </tr>
+                </table>
+            }
+<span>
+    @ViewBag.Message
+</span>

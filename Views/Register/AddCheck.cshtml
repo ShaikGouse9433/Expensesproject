@@ -1,0 +1,46 @@
+﻿
+
+@model Expensesproject.Models.RegisterModel
+
+<h2>AddCheck</h2>
+
+@using (Html.BeginForm())
+{
+    <table>
+        <tr>
+            <td>@Html.LabelFor(m => m.Username)</td>
+            <td>@Html.EditorFor(m => m.Username)</td>
+            <td>@Html.ValidationMessageFor(m => m.Username)</td>
+
+        </tr>
+        <tr>
+            <td>@Html.LabelFor(m => m.EmailId)</td>
+            <td>@Html.EditorFor(m => m.EmailId)</td>
+            <td>@Html.ValidationMessageFor(m => m.EmailId)</td>
+
+        </tr>
+        <tr>
+            <td>@Html.LabelFor(m => m.Password)</td>
+            <td>@Html.EditorFor(m => m.Password)</td>
+            <td>@Html.ValidationMessageFor(m => m.Password)</td>
+
+        </tr>
+        <tr>
+            <td>@Html.LabelFor(m => m.CPassword)</td>
+            <td>@Html.EditorFor(m => m.CPassword)</td>
+            <td>@Html.ValidationMessageFor(m => m.CPassword)</td>
+
+        </tr>
+        <tr>
+            <td>
+                <input type="submit" value="Register" />
+            </td>
+        </tr>
+    </table>
+
+}
+<span>@ViewBag.Message</span>
+
+
+
+

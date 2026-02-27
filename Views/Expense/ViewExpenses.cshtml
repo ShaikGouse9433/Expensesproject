@@ -1,0 +1,64 @@
+﻿@model List<Expensesproject.Models.ExpenseModel>
+
+<h2 class="mb-4">Your Expenses</h2>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>Date</th>
+            <th>Edit</th>
+            <th>Delete</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.ExpenseType</td>
+                <td>₹ @item.Amount</td>
+                <td>@item.ExpenseDate.ToShortDateString()</td>
+
+                <td>
+                    <a class="btn btn-warning btn-sm"
+                       href="@Url.Action("Edit","Expense", new { id = item.ExpenseId })">
+                        Edit
+                    </a>
+                </td>
+
+                <td>
+                    <a class="btn btn-danger btn-sm"
+                       onclick="return confirm('Are you sure?')"
+                       href="@Url.Action("Delete","Expense", new { id = item.ExpenseId })">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card bg-primary text-white p-3">
+            <h5>Total Expense</h5>
+            <h3>₹ @ViewBag.TotalExpense</h3>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-success text-white p-3">
+            <h5>Total Budget</h5>
+            <h3>₹ @ViewBag.TotalBudget</h3>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-warning text-dark p-3">
+            <h5>Remaining</h5>
+            <h3>₹ @ViewBag.Remaining</h3>
+        </div>
+    </div>
+</div>

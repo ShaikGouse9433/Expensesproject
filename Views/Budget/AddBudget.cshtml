@@ -1,0 +1,20 @@
+﻿@model Expensesproject.Models.BudgetModel
+
+<h2>Add Budget</h2>
+
+@using (Html.BeginForm())
+{
+    <table>
+        <tr>
+            <td>@Html.LabelFor(m => m.TotalBudget)</td>
+            <td>@Html.TextBoxFor(m => m.TotalBudget)</td>
+        </tr>
+
+        <tr>
+            <td></td>
+            <td><input type="submit" value="Save Budget" /></td>
+        </tr>
+    </table>
+}
+
+

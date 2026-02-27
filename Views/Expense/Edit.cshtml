@@ -1,0 +1,30 @@
+﻿@model Expensesproject.Models.ExpenseModel
+
+<h2>Edit Expense</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(m => m.ExpenseId)
+
+    <table>
+        <tr>
+            <td>@Html.LabelFor(m => m.ExpenseType)</td>
+            <td>@Html.TextBoxFor(m => m.ExpenseType)</td>
+        </tr>
+
+        <tr>
+            <td>@Html.LabelFor(m => m.Amount)</td>
+            <td>@Html.TextBoxFor(m => m.Amount)</td>
+        </tr>
+
+        <tr>
+            <td>@Html.LabelFor(m => m.ExpenseDate)</td>
+            <td>@Html.TextBoxFor(m => m.ExpenseDate, "{0:yyyy-MM-dd}", new { type = "date" })</td>
+        </tr>
+
+        <tr>
+            <td></td>
+            <td><input type="submit" value="Update" /></td>
+        </tr>
+    </table>
+}

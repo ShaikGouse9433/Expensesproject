@@ -1,0 +1,24 @@
+﻿@model Expensesproject.Models.ExpenseModel
+
+<h2 class="mb-4">Add Expense</h2>
+
+@using (Html.BeginForm())
+{
+    <div class="mb-3">
+        @Html.LabelFor(m => m.ExpenseType, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.ExpenseType, new { @class = "form-control" })
+    </div>
+
+    <div class="mb-3">
+        @Html.LabelFor(m => m.Amount, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.Amount, new { @class = "form-control" })
+    </div>
+
+    <div class="mb-3">
+        @Html.LabelFor(m => m.ExpenseDate, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.ExpenseDate, "{0:yyyy-MM-dd}",
+            new { @class = "form-control", type = "date" })
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+}
